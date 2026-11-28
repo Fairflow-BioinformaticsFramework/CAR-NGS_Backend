@@ -5,7 +5,7 @@ name=wgs_pipeline
 [run]
 command=docker run --rm 
 script= bash /pipeline/wgs_gatk_pipeline.sh
-image= generalized-wgs-gatk-pipeline
+image= ghcr.io/fairflow-bioinformaticsframework/generalized-wgs-gatk-pipeline:latest
 usage= /config/<config_file>
 #
 [directory]
