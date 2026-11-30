@@ -1,0 +1,39 @@
+name: ATAC-seq docker image
+
+# Builds the ATAC-seq image (Atac-seq/docker) and publishes it on GitHub Container Registry:
+#   ghcr.io/<owner>/atacseq  (tags: latest on main, sha-<commit>)
+on:
+  push:
+    branches: [main]
+    paths:
+      - "Atac-seq/docker/**"
+      - ".github/workflows/atacseq-docker.yml"
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ghcr.io/${{ github.repository_owner }}/atacseq
+          tags: |
+            type=raw,value=latest,enable={{is_default_branch}}
+            type=sha
+      - uses: docker/build-push-action@v6
+        with:
+          context: Atac-seq/docker
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
