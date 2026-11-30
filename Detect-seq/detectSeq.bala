@@ -30,7 +30,7 @@ mount=/scratch/raw.fastq:ro
 name=outDir
 description=path to output folder
 flag=out
-mount=/scartch
+mount=/scratch
 #
 [parameter]
 name=threshold

@@ -6,6 +6,7 @@ name=atacSeq
 command=docker run --rm 
 script= /home/script.sh
 image= repbioinfo/atacseq 
+usage= <nThreads>
 #
 [directory]
 name=workDir
