@@ -1,5 +1,5 @@
 [research]
-description=Used in combination with SCI_2, from fastq files produces gene expression matrix and QC plots and statistics for SCI data
+description=Used in combination with SCI_2, from fastq files produces gene expression matrix and QC plots and statistics for SCI data. Needs about 64 GB of RAM (STAR with a human+mouse index).
 name=sci_step1
 #
 [run]
